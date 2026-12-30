@@ -24,6 +24,11 @@ jobs:
         run: |
           unzip -q lumina-sleep-alarm.zip -d source
 
+      - name: Fix signing configuration
+        run: |
+          FILE=$(find source -path '*/app/build.gradle.kts' -print -quit)
+          sed -i '/signingConfig = signingConfigs.getByName("debugConfig")/d' "$FILE"
+
       - name: Build APK
         run: |
           PROJECT_DIR="$(dirname "$(find source -name gradlew -type f -print -quit)")"
